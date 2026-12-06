@@ -209,6 +209,9 @@ body.dark .sw.y{box-shadow:3px 3px 0 #000,1.5px 1.5px 0 4.5px var(--ringy)}
 .cell.sel{outline:3px solid var(--ink);outline-offset:3px}
 [data-prev]{cursor:pointer}
 body #overlay.win{background:rgba(0,0,0,.8)}
+.legend .wins{margin-left:auto;font-weight:700}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.wins.bump{animation:bump .45s ease-out}
 </style>
 </head>
 <body class="welcoming">
@@ -219,7 +222,7 @@ body #overlay.win{background:rgba(0,0,0,.8)}
 <hr class="rule">
 <div class="modes"><button class="mode on" id="m-normal">Normal</button><button class="mode" id="m-hard">Hard</button><button class="mode" id="m-crazy">Crazy</button></div>
 <div class="slot"><span id="minfo">10 colours · 5 tries</span><button class="snd cust" id="cust">Customise</button></div>
-<div class="legend"><span><i class="lg"></i>Right spot</span><span><i class="ly"></i>In the code</span></div>
+<div class="legend"><span><i class="lg"></i>Right spot</span><span><i class="ly"></i>In the code</span><span class="wins" id="wins">Wins: 0</span></div>
 <div id="board" aria-label="Guess board"></div>
 <div id="msg" role="status" aria-live="polite"></div>
 <p class="hint">Drag colours into the live row. Drag tiles to swap them, or tap a tile to remove it.</p>
@@ -252,7 +255,7 @@ var COLOURS=[
 {n:"Red",c:"#f2383a"},{n:"Orange",c:"#ff8a1f"},{n:"Yellow",c:"#ffd21f"},{n:"Green",c:"#3cc43c"},
 {n:"Blue",c:"#3b9bff"},{n:"Dark blue",c:"#1d2b8f"},{n:"Purple",c:"#8466f5"},{n:"Pink",c:"#ff4d8d"},
 {n:"Teal",c:"#14b8a6"},{n:"Lime",c:"#b6e32f"},{n:"Brown",c:"#8a5a2b"},{n:"Black",c:"#111111"},{n:"White",c:"#ffffff"},{n:"Grey",c:"#a3a3a3"},{n:"Peach",c:"#ffcba4"}];
-var SYMS=["●","▲","■","◆","★","✚","♥","♠","♣","✖","☾","✿","☀","♪","➤"],COUNT=10,hard=false,gray=false,mode="normal",optRep=false,optMem=false,optGray=false,cRep=true,cMem=false,cGray=false,cCount=15,pend=15,cTries=4,pendT=4,hidden=[],fadeAt=[],memT=[],sel=null,LEN=5,TRIES=5,secret,guesses,current,done,order,drag=null,won=false,pops=[],fxTimer=null,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var SYMS=["●","▲","■","◆","★","✚","♥","♠","♣","✖","☾","✿","☀","♪","➤"],COUNT=10,hard=false,gray=false,mode="normal",optRep=false,optMem=false,optGray=false,cRep=true,cMem=false,cGray=false,cCount=15,pend=15,cTries=4,pendT=4,hidden=[],fadeAt=[],memT=[],sel=null,wins=0,LEN=5,TRIES=5,secret,guesses,current,done,order,drag=null,won=false,pops=[],fxTimer=null,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function blank(){return [null,null,null,null,null]}
 function newGame(){
@@ -261,6 +264,7 @@ order=shuffle(ids);secret=repeats()?pickRep(ids):shuffle(ids).slice(0,LEN);
 clearFx();guesses=[];current=blank();done=false;won=false;pops=[];setMsg("");render()}
 function clearFx(){clearTimeout(fxTimer);memT.forEach(clearTimeout);memT=[];hidden=[];fadeAt=[];sel=null;document.getElementById("overlay").style.display="none";document.getElementById("fx").innerHTML="";document.body.style.overflow=""}
 function setMsg(t){document.getElementById("msg").textContent=t}
+function updWins(){var w=document.getElementById("wins");w.textContent="Wins: "+wins;w.classList.remove("bump");void w.offsetWidth;w.classList.add("bump")}
 function colStatus(){var st={};if(!guesses)return st;guesses.forEach(function(g){var res=score(g);g.forEach(function(c,i){if(secret.indexOf(c)===-1)st[c]="x";else if(res[i]==="g")st[c]="g";else if(res[i]==="y"&&st[c]!=="g")st[c]="y"})});return st}
 function score(g){var r=g.map(function(){return "n"}),left={},i;for(i=0;i<g.length;i++){if(g[i]===secret[i])r[i]="g";else left[secret[i]]=(left[secret[i]]||0)+1}for(i=0;i<g.length;i++){if(r[i]!=="g"&&left[g[i]]>0){r[i]="y";left[g[i]]--}}return r}
 function full(){return current.every(function(c){return c!==null})}
@@ -330,7 +334,7 @@ document.getElementById("submit").onclick=function(){
 if(!full())return;
 var g=current.slice();guesses.push(g);current=blank();sel=null;
 var win=g.every(function(c,i){return c===secret[i]});
-if(win){done=true;won=true;setMsg("Cracked it in "+guesses.length+(guesses.length===1?" try!":" tries!"));celebrate()}
+if(win){done=true;won=true;wins++;updWins();setMsg("Cracked it in "+guesses.length+(guesses.length===1?" try!":" tries!"));celebrate()}
 else if(guesses.length>=TRIES){done=true;setMsg("Out of tries. The code was "+secret.map(function(c){return COLOURS[c].n}).join(", ")+".");setTimeout(fall,60)}
 else{setMsg(guesses.length+" of "+TRIES+" tries used.");sCheck();if(optMem)hideLater(guesses.length-1)}
 render()};
