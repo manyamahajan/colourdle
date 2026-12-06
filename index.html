@@ -172,9 +172,17 @@ body.dark .cell.filled.y{box-shadow:3px 3px 0 #000,1.5px 1.5px 0 4.5px var(--rin
 .cell.pop{animation:settle .16s ease-out}
 @media (prefers-reduced-motion:reduce){.cell.pop{animation:none}}
 #welcome,#overlay,#cpanel{bottom:-150px;padding-bottom:170px}
+body.welcoming{overflow:hidden}
+body.welcoming main,body.welcoming #pix{visibility:hidden}
+#welcome{transition:opacity .45s,background-color .7s}
+#welcome.leaving{background:transparent}
+#welcome.leaving .wt1,#welcome.leaving .wsub2,#welcome.leaving .btn{animation:wgone .35s ease-in forwards}
+@keyframes wgone{to{opacity:0;transform:translateY(-10px)}}
+.wt.fallout{animation:tumble 1.1s cubic-bezier(.5,0,.9,.5) both}
+@keyframes tumble{0%{transform:none}15%{transform:translateY(-16px) rotate(calc(var(--r1)*.1))}100%{transform:translate(var(--x1),130vh) rotate(var(--r1))}}
 </style>
 </head>
-<body>
+<body class="welcoming">
 <main>
 <svg class="sp s1" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12 17 13 13 17 12 24 11 17 7 13 0 12 7 11 11 7 12 0Z"/></svg><svg class="sp s2" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12 17 13 13 17 12 24 11 17 7 13 0 12 7 11 11 7 12 0Z"/></svg>
 <div class="top"><div class="logo"><i></i><i></i><i></i><i></i></div><h1>Colourdle</h1><button class="theme" id="theme" role="switch" aria-checked="false" aria-label="Dark mode"><span>☀</span><span>☾</span><b></b></button></div>
@@ -293,7 +301,7 @@ render()};
 var snd=true,actx=null;
 function tone(f,t,d,type,v,when){if(!snd)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();var o=actx.createOscillator(),g=actx.createGain(),s=actx.currentTime+(when||0);o.type=type||"sine";o.frequency.setValueAtTime(f,s);if(t)o.frequency.exponentialRampToValueAtTime(t,s+d);g.gain.setValueAtTime(v||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(actx.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
 function buzz(p){if(snd&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
-function fit(){var m=document.querySelector("main"),cs=getComputedStyle(document.documentElement),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,bar=matchMedia("(pointer:coarse)").matches?70:0;m.style.zoom=1;var h=m.offsetHeight+32;m.style.zoom=Math.min(1,(innerHeight-pt-pb-bar)/h)}
+function fit(){document.querySelector("main").style.zoom=""}
 window.addEventListener("resize",fit);
 function sTap(){tileSound(false)}
 function sRemove(){tileSound(true)}
@@ -346,7 +354,7 @@ document.getElementById("sfx").onchange=function(){sfx=this.value;try{localStora
 try{var sv=localStorage.getItem("cd-sfx");if(sv&&document.querySelector('#sfx option[value="'+sv+'"]')){sfx=sv;document.getElementById("sfx").value=sv;if(sv==="fah"||sv==="meow")loadSample(sv)}}catch(e){}
 document.getElementById("snd").onclick=function(){snd=!snd;this.textContent="Sound & vibration: "+(snd?"on":"off");if(snd)sTap()};
 document.getElementById("shuffle").onclick=newGame;
-(function(){var W="COLOURDLE",row=document.getElementById("wrow"),o=document.getElementById("welcome");W.split("").forEach(function(ch,i){var col=COLOURS[i%8].c,v=parseInt(col.slice(1),16),lum=.299*(v>>16)+.587*((v>>8)&255)+.114*(v&255),s=document.createElement("span");s.className="wt";s.textContent=ch;s.style.background=col;s.style.color=lum>150?"#0d0d0d":"#fff";var d=.5+i*.18+Math.random()*.12;s.style.animationDelay=d+"s";s.style.setProperty("--x0",(Math.random()*80-40)+"px");s.style.setProperty("--r0",(Math.random()*70-35)+"deg");row.appendChild(s);if(!reduce)setTimeout(function(){tone(150,70,.14,"sine",.2)},(d+.75)*1000)});o.onclick=function(){o.classList.add("out");setTimeout(function(){o.style.display="none"},500)}})();
+(function(){var W="COLOURDLE",row=document.getElementById("wrow"),o=document.getElementById("welcome");W.split("").forEach(function(ch,i){var col=COLOURS[i%8].c,v=parseInt(col.slice(1),16),lum=.299*(v>>16)+.587*((v>>8)&255)+.114*(v&255),s=document.createElement("span");s.className="wt";s.textContent=ch;s.style.background=col;s.style.color=lum>150?"#0d0d0d":"#fff";var d=.5+i*.18+Math.random()*.12;s.style.animationDelay=d+"s";s.style.setProperty("--x0",(Math.random()*80-40)+"px");s.style.setProperty("--r0",(Math.random()*70-35)+"deg");row.appendChild(s);if(!reduce)setTimeout(function(){tone(150,70,.14,"sine",.2)},(d+.75)*1000)});var left=false,ready=reduce,auto=setTimeout(leave,reduce?1500:6800);if(!reduce)setTimeout(function(){ready=true},3300);function leave(){if(left)return;left=true;clearTimeout(auto);document.body.classList.remove("welcoming");var ts=row.children;if(reduce){o.classList.add("out");setTimeout(function(){o.style.display="none"},450);return}o.classList.add("leaving");for(var i=0;i<ts.length;i++){var t=ts[i];t.style.animationDelay=(Math.random()*.35)+"s";t.style.setProperty("--x1",(Math.random()*160-80)+"px");t.style.setProperty("--r1",(Math.random()*400-200)+"deg");t.classList.add("fallout")}tone(220,90,.4,"triangle",.12);setTimeout(function(){o.classList.add("out");setTimeout(function(){o.style.display="none"},450)},1700)}o.onclick=function(){if(ready)leave()}})();
 newGame();
 </script>
 </body>
