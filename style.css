@@ -286,7 +286,7 @@ body.sudg .slot,body.sudg .legend,body.sudg #board,body.sudg #msg,body.sudg .hin
 .gl.h1,.gl.h2{left:4px;right:4px;height:3px;margin-top:-1.5px}
 .gl.v1{left:33.333%}.gl.v2{left:66.666%}.gl.h1{top:33.333%}.gl.h2{top:66.666%}
 .sbox{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px}
-.sc{position:relative;aspect-ratio:1;min-width:0;padding:0;border:2px solid rgba(13,13,13,.28);border-radius:50%;background:var(--card);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sc{position:relative;aspect-ratio:1;min-width:0;padding:0;border:1px solid rgba(13,13,13,.14);border-radius:50%;background:var(--card);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .sc.peer{background:rgba(132,102,245,.22)}
 .tl{position:absolute;inset:0;border:2px solid var(--line);border-radius:50%;box-shadow:2px 2px 0 var(--line)}
 .sc.same .tl::after{content:"";position:absolute;left:50%;top:50%;width:28%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(13,13,13,.6)}
@@ -307,7 +307,7 @@ body.sudn .ssw{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,2
 .sbtns .btn{min-width:0;padding:12px 4px;font-size:.7rem}
 #s-note.on{background:#8466f5;color:#0d0d0d}
 #s-new{width:100%;flex:none;padding:12px 8px;font-size:.72rem}
-body.dark .sc{border-color:rgba(246,244,234,.3)}
+body.dark .sc{border-color:rgba(246,244,234,.15)}
 body.dark .tl{border-color:#000;box-shadow:2px 2px 0 #000}
 body.dark .ssw{box-shadow:2px 2px 0 #000}
 body.dark .ssw.mk{box-shadow:2px 2px 0 #000,0 0 0 3px #8466f5}
