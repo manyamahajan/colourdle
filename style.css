@@ -324,3 +324,8 @@ body.hexg .key.fn{background:var(--card);border-style:dashed}
 h1,h2,.wt1{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
 h1{font-size:2.4rem}
 .wt1{font-size:clamp(2.6rem,10.5vw,4rem)}
+/* bigger welcome tiles on phones, still inside the card */
+@media (max-width:480px){
+.wbox{padding-left:14px;padding-right:14px}
+.wrow{gap:4px;--ws:min(54px,calc((100vw - 108px)/9))}
+}
