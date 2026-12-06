@@ -45,7 +45,7 @@ if(from>=0){var t=current[from];current[from]=current[k];current[k]=t;pops=[from
 else{var j=current.indexOf(col);if(j>-1&&!repeats())current[j]=current[k];current[k]=col;pops=[k];sTap()}}
 function slotAt(x,y){var e=document.elementFromPoint(x,y);return e?e.closest("[data-slot]"):null}
 document.addEventListener("pointerdown",function(e){
-if(done||drag||game==="hex")return;
+if(done||drag||game!=="code")return;
 var t=e.target.closest("[data-col],[data-slot],[data-prev]");if(!t||t.classList.contains("out"))return;if(sel!==null&&t.hasAttribute("data-slot")){place(sel,-1,+t.getAttribute("data-slot"));sel=null;setMsg("");render();return}
 var from=t.hasAttribute("data-slot")?+t.getAttribute("data-slot"):-1;
 var pv=t.hasAttribute("data-prev"),col=from>=0?current[from]:+t.getAttribute(pv?"data-prev":"data-col");
@@ -145,16 +145,18 @@ document.getElementById("sfx").onchange=function(){sfx=this.value;try{localStora
 try{var sv=localStorage.getItem("cd-sfx");if(sv&&document.querySelector('#sfx option[value="'+sv+'"]')){sfx=sv;document.getElementById("sfx").value=sv;if(sv==="fah"||sv==="meow")loadSample(sv)}}catch(e){}
 document.getElementById("snd").onclick=function(){snd=!snd;this.textContent="Sound & vibration: "+(snd?"on":"off");if(snd)sTap()};
 document.getElementById("shuffle").onclick=newGame;
-function initWelcome(){var W="COLOURDLE",row=document.getElementById("wrow"),o=document.getElementById("welcome"),wp=[];W.split("").forEach(function(ch,i){var col=COLOURS[i%8].c,v=parseInt(col.slice(1),16),lum=.299*(v>>16)+.587*((v>>8)&255)+.114*(v&255),s=document.createElement("span");s.className="wt";s.textContent=ch;s.style.background=col;s.style.color=lum>150?"#0d0d0d":"#fff";var d=.5+i*.18+Math.random()*.12;s.style.animationDelay=d+"s";s.style.setProperty("--x0",(Math.random()*80-40)+"px");s.style.setProperty("--r0",(Math.random()*70-35)+"deg");row.appendChild(s);wp.push([i,d])});var left=false,ready=reduce,auto=0;function start(){o.classList.remove("wait");if(reduce)return;try{ctx()}catch(e){}wp.forEach(function(x){setTimeout(function(){try{ctx()}catch(e){}if(actx&&actx.state==="running"){tone(150,70,.14,"sine",.2);tone(320+x[0]*55,900+x[0]*55,.07,"sine",.22)}},(x[1]+.75)*1000)});setTimeout(function(){ready=true},3300);setTimeout(tryJingle,3200)}start();function leave(){if(left)return;left=true;clearTimeout(auto);document.body.classList.remove("welcoming");var ts=row.children;if(reduce){o.classList.add("out");setTimeout(function(){o.style.display="none"},450);return}o.classList.add("leaving");for(var i=0;i<ts.length;i++){var t=ts[i];t.style.animationDelay=(Math.random()*.35)+"s";t.style.setProperty("--x1",(Math.random()*160-80)+"px");t.style.setProperty("--r1",(Math.random()*400-200)+"deg");t.classList.add("fallout")}tone(220,90,.4,"triangle",.12);setTimeout(function(){o.classList.add("out");setTimeout(function(){o.style.display="none"},450)},1700)}document.getElementById("wgo").onclick=function(){if(ready){setGame("code");leave()}};document.getElementById("wgo2").onclick=function(){if(ready){setGame("hex");leave()}}}initWelcome();
+function initWelcome(){var W="COLOURDLE",row=document.getElementById("wrow"),o=document.getElementById("welcome"),wp=[];W.split("").forEach(function(ch,i){var col=COLOURS[i%8].c,v=parseInt(col.slice(1),16),lum=.299*(v>>16)+.587*((v>>8)&255)+.114*(v&255),s=document.createElement("span");s.className="wt";s.textContent=ch;s.style.background=col;s.style.color=lum>150?"#0d0d0d":"#fff";var d=.5+i*.18+Math.random()*.12;s.style.animationDelay=d+"s";s.style.setProperty("--x0",(Math.random()*80-40)+"px");s.style.setProperty("--r0",(Math.random()*70-35)+"deg");row.appendChild(s);wp.push([i,d])});var left=false,ready=reduce,auto=0;function start(){o.classList.remove("wait");if(reduce)return;try{ctx()}catch(e){}wp.forEach(function(x){setTimeout(function(){try{ctx()}catch(e){}if(actx&&actx.state==="running"){tone(150,70,.14,"sine",.2);tone(320+x[0]*55,900+x[0]*55,.07,"sine",.22)}},(x[1]+.75)*1000)});setTimeout(function(){ready=true},3300);setTimeout(tryJingle,3200)}start();function leave(){if(left)return;left=true;clearTimeout(auto);document.body.classList.remove("welcoming");var ts=row.children;if(reduce){o.classList.add("out");setTimeout(function(){o.style.display="none"},450);return}o.classList.add("leaving");for(var i=0;i<ts.length;i++){var t=ts[i];t.style.animationDelay=(Math.random()*.35)+"s";t.style.setProperty("--x1",(Math.random()*160-80)+"px");t.style.setProperty("--r1",(Math.random()*400-200)+"deg");t.classList.add("fallout")}tone(220,90,.4,"triangle",.12);setTimeout(function(){o.classList.add("out");setTimeout(function(){o.style.display="none"},450)},1700)}document.getElementById("wgo").onclick=function(){if(ready){setGame("code");leave()}};document.getElementById("wgo2").onclick=function(){if(ready){setGame("hex");leave()}};document.getElementById("wgo3").onclick=function(){if(ready){setGame("sudoku");leave()}}}initWelcome();
 var game="code",winsBy={code:0,hex:0},HINT=document.querySelector(".hint").textContent,HCODE=document.getElementById("hcard").innerHTML,
 HHEX='<h2>How to play</h2><p>The card colour is a secret 6-digit hex code, like #3B9BFF. Guess it in 6 tries.</p><div class="step"><p><b>1. Type a guess.</b> Use the keys 0-9 and A-F, or your keyboard. ENTER checks the row, the arrow key deletes a digit and CLR clears the row. Digits can repeat.</p></div><div class="step"><p><b>2. Check it.</b> A green frame means the right digit in the right spot. A yellow frame means the digit is in the code but in a different spot. No frame means it is not in the code.</p></div><div class="step"><p><b>3. Use the clues.</b> The keys show the same clues. A crossed-off key is not in the code, so you cannot pick it again.</p></div><button class="btn main" id="h-close">Got it</button>';
 function closeHelp(){document.getElementById("hpanel").style.display="none"}
-document.getElementById("help").onclick=function(){var c=document.getElementById("hcard");c.innerHTML=game==="hex"?HHEX:HCODE;c.querySelector("#h-close").onclick=closeHelp;document.getElementById("hpanel").style.display="grid"};
+document.getElementById("help").onclick=function(){var c=document.getElementById("hcard");c.innerHTML=game==="hex"?HHEX:(game==="sudoku"?HSUD:HCODE);c.classList.toggle("sudh",game==="sudoku");c.querySelector("#h-close").onclick=closeHelp;document.getElementById("hpanel").style.display="grid"};
 document.getElementById("h-close").onclick=closeHelp;
 function randHex(){var a=[];for(var i=0;i<6;i++)a.push("0123456789ABCDEF".charAt(Math.floor(Math.random()*16)));return a}
 function lumOf(h){var v=parseInt(h,16);return .299*(v>>16)+.587*((v>>8)&255)+.114*(v&255)}
-function paintCard(){var m=document.querySelector("main"),p=["--card","--ink","--line","--slot","--muted"];if(game!=="hex"){p.forEach(function(k){m.style.removeProperty(k)});return}var h=secret.join(""),dk=lumOf(h)<140;m.style.setProperty("--card","#"+h);m.style.setProperty("--ink",dk?"#fff":"#0d0d0d");m.style.setProperty("--line",dk?"#fff":"#0d0d0d");m.style.setProperty("--slot",dk?"rgba(255,255,255,.18)":"rgba(0,0,0,.1)");m.style.setProperty("--muted",dk?"#fff":"#33332d")}
-function hexChip(){var s=secret.join("");return '<span class="hxc" style="background:#'+s+';color:'+(lumOf(s)<140?"#fff":"#0d0d0d")+'">#'+s+'</span>'}
+function relLum(h){var v=parseInt(h,16),c=[v>>16,(v>>8)&255,v&255].map(function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function inkOn(h){var L=relLum(h);return (1.05/(L+.05))>((L+.05)/.0540)?"#ffffff":"#0d0d0d"}
+function paintCard(){var m=document.querySelector("main"),p=["--card","--ink","--line","--slot","--muted"];if(game!=="hex"){p.forEach(function(k){m.style.removeProperty(k)});return}var h=secret.join(""),ink=inkOn(h),dk=ink==="#ffffff";m.style.setProperty("--card","#"+h);m.style.setProperty("--ink",ink);m.style.setProperty("--line",ink);m.style.setProperty("--slot",dk?"rgba(255,255,255,.18)":"rgba(0,0,0,.1)");m.style.setProperty("--muted",ink)}
+function hexChip(){var s=secret.join("");return '<span class="hxc" style="background:#'+s+';color:'+inkOn(s)+'">#'+s+'</span>'}
 function typeKey(c){if(done)return;var i=current.indexOf(null);if(i>-1){current[i]=c;pops=[i];sTap();render()}}
 function hexDel(){if(done)return;for(var i=LEN-1;i>=0;i--){if(current[i]!==null){current[i]=null;sRemove();render();return}}}
 function hexClear(){if(done)return;current=blank();render()}
@@ -163,16 +165,123 @@ function buildKb(p,st){function mk(t,cls,fn,span,aria,dis){var b=document.create
 function ch(c){mk(c,st[c]==="x"?"out":(st[c]||""),function(){typeKey(c)},0,"",st[c]==="x")}
 "0123456789".split("").forEach(ch);mk("CLR","fn",hexClear,1,"Clear row");mk("\u232b","fn",hexDel,1,"Delete");"ABCDEF".split("").forEach(ch);mk("ENTER","fn ent",hexEnter,2,"Enter guess")}
 document.addEventListener("keydown",function(e){if(game!=="hex"||done||e.ctrlKey||e.metaKey||e.altKey||document.body.classList.contains("welcoming"))return;if(document.getElementById("hpanel").style.display==="grid")return;var k=e.key;if(/^[0-9a-fA-F]$/.test(k)){e.preventDefault();var u=k.toUpperCase();if(colStatus()[u]!=="x")typeKey(u)}else if(k==="Backspace"){e.preventDefault();hexDel()}else if(k==="Enter"){e.preventDefault();hexEnter()}});
-function setGame(g){winsBy[game]=wins;game=g;wins=winsBy[g]||0;mode="normal";document.body.classList.toggle("hexg",g==="hex");LEN=g==="hex"?6:5;document.getElementById("wins").textContent="Wins: "+wins;document.getElementById("swg").textContent=g==="hex"?"Switch to code guessing":"Switch to hex guessing";document.querySelector(".hint").textContent=g==="hex"?"Guess the hex code of the card colour. Tap the keys or type on your keyboard.":HINT;applyAll()}
+function setGame(g){winsBy[game]=wins;game=g;wins=winsBy[g]||0;mode="normal";document.body.classList.toggle("hexg",g==="hex");document.body.classList.toggle("sudg",g==="sudoku");if(g==="sudoku"){document.body.classList.remove("hard","crazy","gray");clearFx();paintCard();setTC();sudOpen();return}sudPause();LEN=g==="hex"?6:5;document.getElementById("wins").textContent="Wins: "+wins;document.getElementById("swg").textContent=g==="hex"?"Switch to code guessing":"Switch to hex guessing";document.querySelector(".hint").textContent=g==="hex"?"Guess the hex code of the card colour. Tap the keys or type on your keyboard.":HINT;applyAll()}
 document.getElementById("swg").onclick=function(){setGame(game==="hex"?"code":"hex")};
 function sq(h){return '<i class="sq" style="background:#'+h+'"></i>'}
 var HTIPS='<h2>Reading hex</h2><p>A hex code is 3 pairs of digits: <b>#RRGGBB</b>. The pairs are how much Red, Green and Blue are mixed in.</p><div class="step"><p><b>1. Digits run 0 to F.</b> 0-9 are normal, then A=10, B=11, C=12, D=13, E=14, F=15. Higher means more of that colour.</p></div><div class="step"><p><b>2. Each pair is one colour.</b> 00 means none and FF means the most. So '+sq("FF0000")+'#FF0000 is pure red, '+sq("00FF00")+'#00FF00 is green and '+sq("0000FF")+'#0000FF is blue.</p></div><div class="step"><p><b>3. Mix them.</b> '+sq("FFFF00")+'#FFFF00 is red + green = yellow. '+sq("00FFFF")+'#00FFFF is cyan. '+sq("FF00FF")+'#FF00FF is magenta.</p></div><div class="step"><p><b>4. Light and dark.</b> '+sq("000000")+'#000000 is black, '+sq("FFFFFF")+'#FFFFFF is white. Same pair three times, like '+sq("808080")+'#808080, is grey. Big numbers = lighter, small = darker.</p></div><div class="step"><p><b>5. Try this.</b> Look at the card. Which of red, green or blue is strongest? Guess a high pair for it (E-F) and low pairs (0-3) for the weak ones, then use the clues to fix the rest.</p></div><button class="btn main" id="h-close">Got it</button>';
 document.getElementById("tips").onclick=function(){var c=document.getElementById("hcard");c.innerHTML=HTIPS;c.querySelector("#h-close").onclick=closeHelp;document.getElementById("hpanel").style.display="grid"};
-function buildFall(){var w=document.getElementById("wfall");for(var i=0;i<30;i++){var t=document.createElement("i"),z=22+Math.random()*26;t.style.cssText="left:"+(Math.random()*96)+"%;width:"+z+"px;height:"+z+"px;background:"+COLOURS[i%COLOURS.length].c+";animation-duration:"+(4.5+Math.random()*5)+"s;animation-delay:"+(-Math.random()*9)+"s";t.style.setProperty("--rt",(Math.random()*720-360)+"deg");w.appendChild(t)}}buildFall();
+function buildFall(){var w=document.getElementById("wfall");for(var i=0;i<30;i++){var t=document.createElement("i"),z=22+Math.random()*26;t.style.cssText="left:"+(Math.random()*96)+"%;width:"+z+"px;height:"+z+"px;background:"+COLOURS[i%COLOURS.length].c+(i%2?";border-radius:50%":"")+";animation-duration:"+(4.5+Math.random()*5)+"s;animation-delay:"+(-Math.random()*9)+"s";t.style.setProperty("--rt",(Math.random()*720-360)+"deg");w.appendChild(t)}}buildFall();
 function sJingle(){[392,523,659,784,1047].forEach(function(f,i){tone(f,null,.28,"triangle",.14,i*.09)});tone(1568,null,.6,"sine",.06,.5);buzz([20,30,20])}
 var jDone=false;function tryJingle(){if(jDone||!document.body.classList.contains("welcoming"))return;if(actx&&actx.state==="running"){jDone=true;sJingle()}}
 ["pointerup","touchend","keydown"].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(tryJingle,150)},true)});
-var WHTML='<div id="wfall"></div><div class="wbox"><div class="wt1">Welcome to</div><div class="wrow" id="wrow"></div><p class="wsub2">Pick a game to play.</p><div class="wch"><button class="btn main" id="wgo">Code guessing</button><button class="btn" id="wgo2">Hex guessing</button></div></div>';
-function showWelcome(){clearFx();var o=document.getElementById("welcome");o.className="";o.style.display="";o.innerHTML=WHTML;document.body.classList.add("welcoming");jDone=false;buildFall();initWelcome();window.scrollTo(0,0)}
+var WHTML='<div id="wfall"></div><div class="wbox"><div class="wt1">Welcome to</div><div class="wrow" id="wrow"></div><p class="wsub2">Pick a game to play.</p><div class="wch"><button class="btn main" id="wgo">Code guessing</button><button class="btn" id="wgo2">Hex guessing</button><button class="btn" id="wgo3">Colour sudoku</button></div></div>';
+function showWelcome(){clearFx();sudPause();var o=document.getElementById("welcome");o.className="";o.style.display="";o.innerHTML=WHTML;document.body.classList.add("welcoming");jDone=false;buildFall();initWelcome();window.scrollTo(0,0)}
 document.getElementById("home").onclick=showWelcome;
+/* ===== Colour sudoku ===== */
+var SCOL=[{n:"Red",c:"#f2383a"},{n:"Orange",c:"#ff8a1f"},{n:"Yellow",c:"#ffd21f"},{n:"Green",c:"#3cc43c"},{n:"Teal",c:"#14b8a6"},{n:"Blue",c:"#3b9bff"},{n:"Dark blue",c:"#1d2b8f"},{n:"Purple",c:"#8466f5"},{n:"Pink",c:"#ff4d8d"}];
+var SUD={
+"easy":[
+["000920573075108402362004009006010000738602900000890006859261730103075008647009250","481926573975138462362754189296513847738642915514897326859261734123475698647389251"],
+["020070003006482709900000001601847502008021600297500100002018904143706205789204010","825179463316482759974635821631847592458921637297563148562318974143796285789254316"],
+["090520080032867490580094200250036800008450070471009030006010328813002000925070040","694523187132867495587194263259736814368451972471289536746915328813642759925378641"],
+["200000091301020608596400302030209400040108950069704003057610280608542000400800005","284376591371925648596481372835269417742138956169754823957613284618542739423897165"],
+["600302081030000020284910305006824090940007010020160850309205040802703000405090200","697352481531478926284916375156824793948537612723169854369285147812743569475691238"],
+["840300790097000065530902810600030001009600000000591627010700056062459000700206039","841365792297148365536972814625837941179624583483591627914783256362459178758216439"],
+["403000050057010803801073200285300014000206030064001029918030060500920000702004080","423689157657412893891573246285397614179246538364851729918735462546928371732164985"],
+["000958072107032000028000000005820637290071080780006900040790256000015000509000710","634958172157432869928167345415829637296371584783546921841793256372615498569284713"],
+["245008309067040000001090056000782600720006500106000020050801203603420010002300900","245618379967543182381297456594782631728136594136954728459871263673429815812365947"],
+["710285000000160080600703100009806000000000974070000036002900010957600340106327090","713285469524169783698743125439876251861532974275491836382954617957618342146327598"]],
+"medium":[
+["807920050164000207500000680400060000600030041090504020000691005010473060040208000","837926154164385297529147683451762938672839541398514726283691475915473862746258319"],
+["700000003035074896060830025803400257006000900000087000650201000040053080000008064","789562413235174896461839725893416257176325948524987631658241379947653182312798564"],
+["810600079006980502040500600000098105980000004601042000007800006100079050000005207","815624379736981542249537681472398165983156724651742938527813496164279853398465217"],
+["109630040305009016608150002000900001400000059900001003200840005500003000030506004","129638547345729816678154932783965421416382759952471683291847365564293178837516294"],
+["000730001009600800000004009001050008800010030090408010983000270756002084024005090","568739421439621857217584369671253948842917536395468712983146275756392184124875693"],
+["000040500790301400400200003240006830030090006061783000009800645078000000020100000","183649572792351468456278193247516839835492716961783254319827645578964321624135987"],
+["060007532003000600910500007780040200200008004490010060320000000048026003050000409","864197532573284691912563847786349215231658974495712368329475186148926753657831429"],
+["051008000000000040600500000000020980080400057004700021800000019705290003910053402","451978236398162745672534198167325984289416357534789621823647519745291863916853472"],
+["000000300100700005600581002009300050040058003350000260060104908000800020092000007","985246371124793685673581492719362854246958713358417269567124938431879526892635147"],
+["002000905091305000000200008500009060903006000006100800058000106109000000420801509","732618945891345672645297318514789263983426751276153894358974126169532487427861539"]],
+"hard":[
+["020790080500040026403120057700060030000001000109000000002600370000008000000970065","621795483597843126483126957748269531265431798139587642852614379976358214314972865"],
+["018000060025469080000002400500006700004000000160800053050308196000090000900200000","418735962725469381693182475532916748874523619169874253257348196381697524946251837"],
+["000000000000074206284901050050080000023000590806002000670040000000600005010030079","367258914591374286284961357159783462723416598846592731675149823938627145412835679"],
+["000690030300408000000000002000030070409100200001040006103000000054006020060719403","247691538395428617618573942586932174439167285721845396173254869954386721862719453"],
+["570020040090000100600800700010040006000705081000008004064000097900680000002000050","578126349293574168641839725815342976439765281726918534364251897957683412182497653"],
+["200010000000090670540700010006020490304001080000460000080005000700030060010000307","267513948138294675549786213856327491324951786971468532483675129795132864612849357"],
+["009008000000020040006000007800053000000000270000281059010030400050000003970002106","349178562785326941126495837892753614531964278467281359218637495654819723973542186"],
+["000500000060000100380004200000005610900040003250000800120000000000058020700210509","472581936569327148381694275834975612916842753257136894125469387693758421748213569"],
+["000003200000009805004060007082000000000000000005027001600905070507008004409000003","156783249273419865894562317382194756741356928965827431638945172517238694429671583"],
+["000100582000000000003000009600040030800020461070008000009207840030000000000080020","746139582981562374523874619612945738895723461374618295169257843238496157457381926"]]
+};
+var SNAME={easy:"Easy",medium:"Medium",hard:"Hard"},SQ=null,SS={},sudD="easy",sudL=0,sudLast={easy:0,medium:0,hard:0},sudNote=false,sudTimer=null,sudRsT=0,PROG={done:{},best:{}},PEERS=[];
+(function(){for(var i=0;i<81;i++){var r=Math.floor(i/9),c=i%9,b=Math.floor(r/3)*3+Math.floor(c/3),a=[];for(var j=0;j<81;j++){if(j===i)continue;var r2=Math.floor(j/9),c2=j%9;if(r2===r||c2===c||Math.floor(r2/3)*3+Math.floor(c2/3)===b)a.push(j)}PEERS[i]=a}})();
+try{var sp=JSON.parse(localStorage.getItem("cd-sud")||"null");if(sp&&sp.done&&sp.best)PROG=sp}catch(e){}
+function sudSave(){try{localStorage.setItem("cd-sud",JSON.stringify(PROG))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function sudKey(d,l){return d+"-"+l}
+function sudPad(n){return n<10?"0"+n:""+n}
+function sudFmt(ms){var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s%=60;return h?h+":"+sudPad(m)+":"+sudPad(s):sudPad(m)+":"+sudPad(s)}
+function sudGet(d,l){var k=sudKey(d,l);if(!SS[k]){var p=SUD[d][l][0],q=SUD[d][l][1];SS[k]={d:d,l:l,g:p.split("").map(Number),give:p.split("").map(function(c){return c!=="0"}),sol:q.split("").map(Number),n:new Array(81).fill(0),ms:0,t0:0,solved:false,sel:-1,hist:[]}}return SS[k]}
+function sudMs(){return SQ?SQ.ms+(SQ.t0?Date.now()-SQ.t0:0):0}
+function sudTick(){var e=$("stime");if(e)e.textContent=sudFmt(sudMs())}
+function sudRun(){if(!SQ||SQ.solved||SQ.t0||game!=="sudoku"||document.hidden)return;if(document.body.classList.contains("welcoming")){setTimeout(sudRun,250);return}SQ.t0=Date.now();if(!sudTimer)sudTimer=setInterval(sudTick,250)}
+function sudPause(){if(SQ&&SQ.t0){SQ.ms+=Date.now()-SQ.t0;SQ.t0=0}clearInterval(sudTimer);sudTimer=null;sudTick()}
+function sudMsg(t){var e=$("smsg");if(e)e.textContent=t||""}
+function sudBad(i){var v=SQ.g[i];if(!v||SQ.give[i])return false;return PEERS[i].some(function(j){return SQ.g[j]===v})}
+function sudDoneCols(){var o={},c=[0,0,0,0,0,0,0,0,0,0];SQ.g.forEach(function(v,i){if(v&&v===SQ.sol[i])c[v]++});for(var d=1;d<=9;d++)o[d]=c[d]===9;return o}
+function sudRender(){
+if(!SQ)return;var ae=document.activeElement,fk=null;if(ae&&ae.getAttribute){fk=ae.hasAttribute("data-i")?"i"+ae.getAttribute("data-i"):(ae.hasAttribute("data-c")?"c"+ae.getAttribute("data-c"):null)}
+var sel=SQ.sel,sv=sel>-1?SQ.g[sel]:0,peer={},h='<i class="gl v1"></i><i class="gl v2"></i><i class="gl h1"></i><i class="gl h2"></i>',gc=0;if(sel>-1)PEERS[sel].forEach(function(j){peer[j]=1});
+for(var b=0;b<9;b++){h+='<div class="sbox">';for(var rr=0;rr<3;rr++)for(var cc=0;cc<3;cc++){var r=Math.floor(b/3)*3+rr,c=(b%3)*3+cc,i=r*9+c,v=SQ.g[i],cl="sc";
+if(SQ.give[i]){cl+=" given";gc++}if(i===sel)cl+=" sel";if(sv&&v===sv)cl+=" same";if(!v&&peer[i])cl+=" peer";if(sudBad(i))cl+=" bad";
+var inner="";if(!v&&SQ.n[i]){inner='<span class="nt">';for(var d=1;d<10;d++)inner+=(SQ.n[i]&(1<<d))?'<i class="on" style="background-color:'+SCOL[d-1].c+'"></i>':'<i></i>';inner+='</span>'}
+h+='<button type="button" class="'+cl+'" data-i="'+i+'"'+' aria-label="Row '+(r+1)+', column '+(c+1)+(v?', '+SCOL[v-1].n:', empty')+(SQ.give[i]?', given':'')+'">'+(v?'<span class="tl'+(v===7?' dk':'')+'" style="background-color:'+SCOL[v-1].c+'"></span>':'')+inner+'</button>'}h+='</div>'}
+$("sgrid").innerHTML=h;
+var dn=sudDoneCols(),p="";for(var d2=1;d2<=9;d2++){var pc="sw ssw"+(dn[d2]?" out":"")+(sv===d2?" cur":"")+((sel>-1&&!SQ.g[sel]&&(SQ.n[sel]&(1<<d2)))?" mk":"");p+='<button type="button" class="'+pc+'" data-c="'+d2+'" style="background-color:'+SCOL[d2-1].c+'"'+(dn[d2]?' disabled':'')+' aria-label="'+SCOL[d2-1].n+(dn[d2]?', all placed':'')+'"></button>'}
+$("spal").innerHTML=p;
+var lv="";for(var l=0;l<10;l++){var k=sudKey(sudD,l);lv+='<button type="button" class="lv'+(l===sudL?" on":"")+(PROG.done[k]?" done":"")+'" data-l="'+l+'" aria-label="Level '+(l+1)+(PROG.done[k]?", solved":"")+'">'+(l+1)+'</button>'}
+$("slv").innerHTML=lv;
+["easy","medium","hard"].forEach(function(x){$("sd-"+x).classList.toggle("on",x===sudD)});
+$("sname").textContent=SNAME[sudD]+" · Level "+(sudL+1);$("sclues").textContent=gc+" given";
+var bt=PROG.best[sudKey(sudD,sudL)];$("sbest").textContent=bt?"Best "+sudFmt(bt):"";
+$("tag").textContent="COLOUR SUDOKU: "+SNAME[sudD].toUpperCase()+" "+(sudL+1);
+$("s-note").textContent="Notes: "+(sudNote?"on":"off");$("s-note").classList.toggle("on",sudNote);document.body.classList.toggle("sudn",sudNote);
+$("s-undo").disabled=!SQ.hist.length||SQ.solved;$("s-erase").disabled=SQ.solved;
+if(fk){var fe=fk.charAt(0)==="i"?$("sgrid").querySelector('[data-i="'+fk.slice(1)+'"]'):$("spal").querySelector('[data-c="'+fk.slice(1)+'"]');if(fe&&!fe.disabled)try{fe.focus({preventScroll:true})}catch(e){}}
+sudTick()}
+function sudSnap(){SQ.hist.push({g:SQ.g.slice(),n:SQ.n.slice()});if(SQ.hist.length>300)SQ.hist.shift()}
+function sudPlace(d){
+if(!SQ||SQ.solved)return;var i=SQ.sel;
+if(i<0){sudMsg("Tap a square first, then pick a colour.");return}
+if(SQ.give[i]){sudMsg("That square is part of the puzzle.");return}
+if(sudNote){if(SQ.g[i]){sudMsg("Erase the colour first to add notes.");return}sudSnap();SQ.n[i]^=(1<<d);sTap();sudMsg("");sudRender();return}
+sudSnap();
+if(SQ.g[i]===d){SQ.g[i]=0}else{SQ.g[i]=d;SQ.n[i]=0;PEERS[i].forEach(function(j){SQ.n[j]&=~(1<<d)})}
+sTap();sudMsg("");sudRender();sudCheck()}
+function sudErase(){if(!SQ||SQ.solved)return;var i=SQ.sel;if(i<0||SQ.give[i]){sudMsg(i<0?"Tap a square to erase it.":"That square is part of the puzzle.");return}if(!SQ.g[i]&&!SQ.n[i])return;sudSnap();SQ.g[i]=0;SQ.n[i]=0;sRemove();sudMsg("");sudRender()}
+function sudUndo(){if(!SQ||SQ.solved||!SQ.hist.length)return;var h=SQ.hist.pop();SQ.g=h.g;SQ.n=h.n;sRemove();sudMsg("");sudRender()}
+function sudCheck(){if(!SQ.g.every(function(v){return v>0}))return;if(SQ.g.every(function(v,i){return v===SQ.sol[i]}))sudWin();else sudMsg("Every square is filled, but some colours clash. Fix the striped squares.")}
+function sudWin(){sudPause();SQ.solved=true;var k=sudKey(SQ.d,SQ.l),nb=!PROG.best[k]||SQ.ms<PROG.best[k];PROG.done[k]=1;if(nb)PROG.best[k]=SQ.ms;SQ.nb=nb;sudSave();sudRender();sWin();confetti();fxTimer=setTimeout(sudShowWin,reduce?0:700)}
+function sudNext(){var d=SQ.d,l=SQ.l;if(l<9)return[d,l+1];if(d==="easy")return["medium",0];if(d==="medium")return["hard",0];return null}
+function sudShowWin(){var o=$("overlay"),c=$("ocard"),nx=sudNext();o.className="win";c.className="winc";
+var W="YIPPEE!".split("").map(function(ch,i){var col=COLOURS[i%8].c,v=parseInt(col.slice(1),16),lum=.299*(v>>16)+.587*((v>>8)&255)+.114*(v&255);return '<span class="lt" style="background:'+col+';color:'+(lum>150?"#0d0d0d":"#fff")+';animation-delay:'+(i*.07)+'s,'+(1+i*.07)+'s">'+ch+'</span>'}).join("");
+c.innerHTML='<div class="lets">'+W+'</div><p>Solved '+SNAME[SQ.d]+' level '+(SQ.l+1)+' in '+sudFmt(SQ.ms)+(SQ.nb?". New best time!":". Best: "+sudFmt(PROG.best[sudKey(SQ.d,SQ.l)]))+'</p>'+(nx?'<button class="btn main" id="s-next">Next: '+SNAME[nx[0]]+' '+(nx[1]+1)+'</button>':'')+'<button class="btn" id="s-close" style="margin-top:10px">'+(nx?"Close":"All levels done. Close")+'</button>';
+if(nx)$("s-next").onclick=function(){sudLoad(nx[0],nx[1])};$("s-close").onclick=function(){clearFx()};o.style.display="grid"}
+function sudLoad(d,l){sudPause();clearFx();sudD=d;sudL=l;sudLast[d]=l;SQ=sudGet(d,l);sudNote=false;sudMsg("");$("s-new").textContent="Restart level";clearTimeout(sudRsT);if(!SQ.solved)sudRun();sudRender()}
+function sudOpen(){document.body.classList.remove("hard","crazy","gray");sudLoad(sudD,sudL)}
+function sudRestart(){var b=$("s-new");if(!sudRsT){b.textContent="Tap again to restart";sudRsT=setTimeout(function(){sudRsT=0;b.textContent="Restart level"},2500);return}clearTimeout(sudRsT);sudRsT=0;b.textContent="Restart level";clearFx();sudPause();SQ.g=SUD[SQ.d][SQ.l][0].split("").map(Number);SQ.n=new Array(81).fill(0);SQ.hist=[];SQ.ms=0;SQ.solved=false;SQ.sel=-1;sudMsg("");sudRun();sudRender()}
+$("sgrid").addEventListener("click",function(e){var t=e.target.closest("[data-i]");if(!t||!SQ)return;SQ.sel=+t.getAttribute("data-i");sudMsg("");sudRender()});
+$("spal").addEventListener("click",function(e){var t=e.target.closest("[data-c]");if(!t||t.disabled)return;sudPlace(+t.getAttribute("data-c"))});
+$("slv").addEventListener("click",function(e){var t=e.target.closest("[data-l]");if(t)sudLoad(sudD,+t.getAttribute("data-l"))});
+["easy","medium","hard"].forEach(function(d){$("sd-"+d).onclick=function(){sudLoad(d,sudLast[d]||0)}});
+$("s-note").onclick=function(){sudNote=!sudNote;sudMsg(sudNote?"Notes on: pick colours to pencil them in faded.":"");sudRender()};
+$("s-erase").onclick=sudErase;$("s-undo").onclick=sudUndo;$("s-new").onclick=sudRestart;
+document.addEventListener("visibilitychange",function(){if(document.hidden)sudPause();else sudRun()});
+document.addEventListener("keydown",function(e){if(game!=="sudoku"||!SQ||e.ctrlKey||e.metaKey||e.altKey||document.body.classList.contains("welcoming")||$("hpanel").style.display==="grid"||(e.target&&e.target.tagName==="SELECT"))return;var k=e.key;
+if(/^[1-9]$/.test(k)){e.preventDefault();var d=+k;if(!sudDoneCols()[d])sudPlace(d)}
+else if(k==="Backspace"||k==="Delete"||k==="0"){e.preventDefault();sudErase()}
+else if(k==="n"||k==="N"){sudNote=!sudNote;sudRender()}
+else if(k.indexOf("Arrow")===0&&!SQ.solved){e.preventDefault();var s=SQ.sel<0?40:SQ.sel,r=Math.floor(s/9),c=s%9;if(k==="ArrowUp")r=Math.max(0,r-1);if(k==="ArrowDown")r=Math.min(8,r+1);if(k==="ArrowLeft")c=Math.max(0,c-1);if(k==="ArrowRight")c=Math.min(8,c+1);SQ.sel=r*9+c;sudRender()}});
+var HSUD='<h2>How to play</h2><p>Fill the grid so every row, every column and every 3x3 box holds each of the 9 colours exactly once.</p><div class="step"><div class="ex s9">'+SCOL.map(function(c){return '<i style="background:'+c.c+'"></i>'}).join("")+'</div><p><b>1. Place colours.</b> Tap a square, then tap a colour in the row at the bottom. Tap the same colour again to remove it. Tap a coloured square to put a small dot on every square of that colour.</p><p>Colours already in the grid when a level opens are part of the puzzle and cannot be changed.</p></div><div class="step"><div class="ex"><div class="exc"><i class="bd" style="background:#f2383a"></i>Clash</div></div><p><b>2. Spot clashes.</b> A striped square has the same colour as another square in its row, column or box.</p></div><div class="step"><div class="ex"><div class="exc"><i class="fd" style="background:#8466f5"></i>Note</div></div><p><b>3. Pencil notes.</b> Switch Notes on, then tap colours to pencil in faded guesses. A note clears itself when you place that colour in the same row, column or box.</p></div><div class="step"><div class="ex"><div class="exc"><i class="x" style="background:#3cc43c"></i>Done</div></div><p><b>4. Cross-offs.</b> When all 9 squares of a colour are in the right place, that colour is crossed off in the row.</p></div><div class="step"><p><b>5. Levels and time.</b> Pick Easy, Medium or Hard, then one of 10 levels. The stopwatch starts when the level opens and stops when you solve it. On a keyboard, keys 1-9 place colours, arrows move and N turns notes on or off.</p></div><button class="btn main" id="h-close">Got it</button>';
 newGame();

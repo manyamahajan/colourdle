@@ -26,6 +26,16 @@
 <button class="btn main" id="submit" disabled>Check guess</button>
 </div>
 <button class="btn" id="shuffle">Shuffle &amp; new game</button>
+<div id="sud">
+<div class="modes smodes"><button class="mode on" id="sd-easy" type="button">Easy</button><button class="mode" id="sd-medium" type="button">Medium</button><button class="mode" id="sd-hard" type="button">Hard</button></div>
+<div class="slv" id="slv" aria-label="Levels"></div>
+<div class="sinfo"><span><b id="sname">Easy &middot; Level 1</b><small id="sclues"></small><small id="sbest"></small></span><span class="stime" id="stime" role="timer" aria-label="Stopwatch">00:00</span></div>
+<div id="sgrid" aria-label="Sudoku grid"></div>
+<div class="spal" id="spal" aria-label="Colour row"></div>
+<div id="smsg" class="smsg" role="status" aria-live="polite"></div>
+<div class="sbtns"><button class="btn" id="s-note" type="button">Notes: off</button><button class="btn" id="s-erase" type="button">Erase</button><button class="btn" id="s-undo" type="button">Undo</button></div>
+<button class="btn" id="s-new" type="button">Restart level</button>
+</div>
 <div class="opts"><button class="snd" id="swg">Switch to hex guessing</button><button class="snd" id="snd">Sound &amp; vibration: on</button><label class="sel"><span>Tile sound</span><select id="sfx"><option value="soft">Soft tap</option><option value="marble">Marble tiles</option><option value="wood">Wood tiles</option><option value="boing">Boing</option><option value="pop">Bubble pop</option><option value="squeak">Squeaky toy</option><option value="fah">Original fah</option><option value="meow">Meow</option></select></label></div>
 <button class="btn" id="home">&larr; Home</button>
 </main>
@@ -38,7 +48,7 @@
 <label class="tg"><span><b>Memory mode</b><small>Each guess slowly fades out over 4 seconds.</small></span><input type="checkbox" id="o-mem"><i></i></label>
 <label class="tg"><span><b>Grayscale</b><small>No colour, and the colour row is shuffled instead of in rainbow order.</small></span><input type="checkbox" id="o-gray"><i></i></label>
 <button class="btn main" id="c-go">Start new game</button><button class="snd" id="c-cancel">Cancel</button></div></div>
-<div id="welcome"><div id="wfall"></div><div class="wbox"><div class="wt1">Welcome to</div><div class="wrow" id="wrow"></div><p class="wsub2">Pick a game to play.</p><div class="wch"><button class="btn main" id="wgo">Code guessing</button><button class="btn" id="wgo2">Hex guessing</button></div></div></div>
+<div id="welcome"><div id="wfall"></div><div class="wbox"><div class="wt1">Welcome to</div><div class="wrow" id="wrow"></div><p class="wsub2">Pick a game to play.</p><div class="wch"><button class="btn main" id="wgo">Code guessing</button><button class="btn" id="wgo2">Hex guessing</button><button class="btn" id="wgo3">Colour sudoku</button></div></div></div>
 <div id="hpanel"><div id="hcard"><h2>How to play</h2><p>Crack the secret code of 5 colours before you run out of tries.</p>
 <div class="step"><div class="ex"><i style="background:#f2383a"></i><i style="background:#3b9bff"></i><i style="background:#3cc43c"></i><i style="background:#ff4d8d"></i><i style="background:#ff8a1f"></i></div><p><b>1. Build a guess.</b> Drag colours from the bottom row into the live row, or just tap them. Normal and Hard codes never repeat a colour.</p></div>
 <div class="step"><div class="ex"><div class="exc"><i class="g" style="background:#f2383a"></i>Right spot</div><div class="exc"><i class="y" style="background:#3b9bff"></i>In the code</div><div class="exc"><i style="background:#ff4d8d"></i>Not in code</div></div><p><b>2. Check it.</b> A green frame means the right colour in the right spot. A yellow frame means the colour is in the code but in a different spot. No frame means it is not in the code.</p></div>

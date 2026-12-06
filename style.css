@@ -7,7 +7,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100vh;background:var(--page);color:var(--ink);font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));position:relative;overflow-x:hidden}
 
 
-main{position:relative;z-index:1;width:100%;max-width:400px;background:var(--card);border:2px solid var(--line);border-radius:36px;box-shadow:8px 8px 0 #000;padding:18px 18px 20px}
+main{position:relative;z-index:1;color:var(--ink);width:100%;max-width:400px;background:var(--card);border:2px solid var(--line);border-radius:36px;box-shadow:8px 8px 0 #000;padding:18px 18px 20px}
 .top{display:flex;align-items:center;gap:10px}.sp{display:none}.s1{right:26px;top:24px;width:34px;height:34px}.s2{right:68px;top:54px;width:16px;height:16px}
 .logo{width:34px;height:34px;background:#fff;border:3px solid var(--line);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px}
 .logo i:nth-child(1){background:#f2383a}.logo i:nth-child(2){background:#3b9bff}.logo i:nth-child(3){background:#3cc43c}.logo i:nth-child(4){background:#8466f5}
@@ -258,3 +258,65 @@ body:not(.hexg) #tips+.help{margin-left:auto}
 .top .theme,.top .help+.theme{order:3;margin-left:auto}
 }
 #home{width:100%;flex:none;margin-top:14px}
+
+/* hex game: text is always black or white, whichever reads best on the card colour */
+body.hexg .tag{background:var(--ink);color:var(--card)}
+body.hexg .legend,body.hexg #msg,body.hexg h1{color:var(--ink)}
+
+/* welcome: third game */
+#wgo3{background:#8466f5;color:#0d0d0d}
+
+/* colour sudoku */
+#sud{display:none}
+body.sudg #sud{display:block}
+body.sudg .slot,body.sudg .legend,body.sudg #board,body.sudg #msg,body.sudg .hint,body.sudg .palbox,body.sudg .btns,body.sudg #shuffle,body.sudg #swg,body.sudg #cust,body.sudg .modes:not(.smodes){display:none!important}
+.smodes{margin-bottom:12px}
+.slv{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:12px}
+.lv{aspect-ratio:1;min-width:0;padding:0;border:2px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:.7rem;line-height:1;cursor:pointer}
+.lv.done{background:#3cc43c;color:#0d0d0d}
+.lv.on{background:var(--ink);color:var(--card);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.lv:focus-visible,.sc:focus-visible,.ssw:focus-visible{outline:3px solid #8466f5;outline-offset:2px}
+.sinfo{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:0 2px 10px;font-family:"Space Mono",ui-monospace,monospace}
+.sinfo b{display:block;font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;font-size:1.05rem}
+.sinfo small{display:inline-block;font-size:.66rem;font-weight:700;color:var(--muted);margin-right:8px}
+.stime{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1}
+#sgrid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:14px}
+.gl{position:absolute;background:var(--line);border-radius:3px;pointer-events:none}
+.gl.v1,.gl.v2{top:4px;bottom:4px;width:3px;margin-left:-1.5px}
+.gl.h1,.gl.h2{left:4px;right:4px;height:3px;margin-top:-1.5px}
+.gl.v1{left:33.333%}.gl.v2{left:66.666%}.gl.h1{top:33.333%}.gl.h2{top:66.666%}
+.sbox{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px}
+.sc{position:relative;aspect-ratio:1;min-width:0;padding:0;border:2px solid rgba(13,13,13,.28);border-radius:50%;background:var(--card);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sc.peer{background:rgba(132,102,245,.22)}
+.tl{position:absolute;inset:0;border:2px solid var(--line);border-radius:50%;box-shadow:2px 2px 0 var(--line)}
+.sc.same .tl::after{content:"";position:absolute;left:50%;top:50%;width:28%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(13,13,13,.6)}
+.sc.same .tl.dk::after{background:rgba(255,255,255,.8)}
+.sc.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
+.sc.bad .tl::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(45deg,rgba(0,0,0,.55) 0 3px,transparent 3px 6px);pointer-events:none}
+.nt{position:absolute;inset:15%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1px;pointer-events:none}
+.nt i{border-radius:50%}
+.nt i.on{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55))}
+.spal{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;padding:10px 8px;border:2px solid var(--line);border-radius:20px;margin-bottom:8px}
+.ssw{min-width:0;border-radius:50%;cursor:pointer;touch-action:manipulation;box-shadow:2px 2px 0 var(--line)}
+.ssw.out{overflow:hidden}
+body.sudn .ssw{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55))}
+.ssw.cur{outline:3px solid var(--ink);outline-offset:2px}
+.ssw.mk{box-shadow:2px 2px 0 var(--line),0 0 0 3px #8466f5}
+.smsg{min-height:2.6em;font-family:"Space Mono",ui-monospace,monospace;font-size:.7rem;font-weight:700;line-height:1.3;margin:0 0 6px}
+.sbtns{display:flex;gap:8px;margin-bottom:10px}
+.sbtns .btn{min-width:0;padding:12px 4px;font-size:.7rem}
+#s-note.on{background:#8466f5;color:#0d0d0d}
+#s-new{width:100%;flex:none;padding:12px 8px;font-size:.72rem}
+body.dark .sc{border-color:rgba(246,244,234,.3)}
+body.dark .tl{border-color:#000;box-shadow:2px 2px 0 #000}
+body.dark .ssw{box-shadow:2px 2px 0 #000}
+body.dark .ssw.mk{box-shadow:2px 2px 0 #000,0 0 0 3px #8466f5}
+.ex.s9{gap:4px}
+.ex.s9 i{width:24px;height:24px;box-shadow:1px 1px 0 var(--line)}
+#hcard.sudh .ex i{border-radius:50%}
+.ex i.bd::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(45deg,rgba(0,0,0,.55) 0 3px,transparent 3px 6px)}
+.ex i.fd::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.55)}
+#hcard.sudh .ex i.x{overflow:hidden}
+@media (max-width:380px){.sbox{gap:3px;padding:4px}.sc{border-width:1.5px}.spal{gap:4px;padding:8px 6px}}
+
+body.hexg .key.fn{background:var(--card);border-style:dashed}
