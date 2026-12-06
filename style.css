@@ -320,3 +320,9 @@ body.dark .ssw.mk{box-shadow:2px 2px 0 #000,0 0 0 3px #8466f5}
 @media (max-width:380px){.sbox{gap:3px;padding:4px}.sc{border-width:1.5px}.spal{gap:4px;padding:8px 6px}}
 
 body.hexg .key.fn{background:var(--card);border-style:dashed}
+/* Instrument Serif for headings and tile text */
+h1,h2,.wt1,.wt,.cell.hx{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+h1{font-size:2.4rem}
+.wt1{font-size:clamp(2.6rem,10.5vw,4rem)}
+.wt{font-size:calc(var(--ws)*.7)}
+.cell.hx{font-size:clamp(1.2rem,6.5vw,1.8rem)}
