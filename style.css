@@ -329,3 +329,7 @@ body.hexg .key.fn{background:var(--card);border-style:dashed}
 /* pop when a colour is placed in colour sudoku */
 .tl.pop{animation:tilepop .3s cubic-bezier(.3,1.5,.5,1)}
 @media (prefers-reduced-motion:reduce){.tl.pop,.cell.pop{animation:none}}
+/* wider game card on laptop/desktop; phones unchanged */
+@media (min-width:900px){
+main{max-width:560px;padding:22px 26px 24px}
+}
