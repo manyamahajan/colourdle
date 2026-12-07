@@ -230,13 +230,14 @@ function sudPause(){if(SQ&&SQ.t0){SQ.ms+=Date.now()-SQ.t0;SQ.t0=0}clearInterval(
 function sudMsg(t){var e=$("smsg");if(e)e.textContent=t||""}
 function sudBad(i){var v=SQ.g[i];if(!v||SQ.give[i])return false;return PEERS[i].some(function(j){return SQ.g[j]===v})}
 function sudDoneCols(){var o={},c=[0,0,0,0,0,0,0,0,0,0];SQ.g.forEach(function(v,i){if(v&&v===SQ.sol[i])c[v]++});for(var d=1;d<=9;d++)o[d]=c[d]===9;return o}
+var sudPop=-1;
 function sudRender(){
 if(!SQ)return;var ae=document.activeElement,fk=null;if(ae&&ae.getAttribute){fk=ae.hasAttribute("data-i")?"i"+ae.getAttribute("data-i"):(ae.hasAttribute("data-c")?"c"+ae.getAttribute("data-c"):null)}
-var sel=SQ.sel,sv=sel>-1?SQ.g[sel]:0,peer={},h='<i class="gl v1"></i><i class="gl v2"></i><i class="gl h1"></i><i class="gl h2"></i>',gc=0;if(sel>-1)PEERS[sel].forEach(function(j){peer[j]=1});
+var pp=sudPop;sudPop=-1;var sel=SQ.sel,sv=sel>-1?SQ.g[sel]:0,peer={},h='<i class="gl v1"></i><i class="gl v2"></i><i class="gl h1"></i><i class="gl h2"></i>',gc=0;if(sel>-1)PEERS[sel].forEach(function(j){peer[j]=1});
 for(var b=0;b<9;b++){h+='<div class="sbox">';for(var rr=0;rr<3;rr++)for(var cc=0;cc<3;cc++){var r=Math.floor(b/3)*3+rr,c=(b%3)*3+cc,i=r*9+c,v=SQ.g[i],cl="sc";
 if(SQ.give[i]){cl+=" given";gc++}if(i===sel)cl+=" sel";if(sv&&v===sv)cl+=" same";if(!v&&peer[i])cl+=" peer";if(sudBad(i))cl+=" bad";
 var inner="";if(!v&&SQ.n[i]){inner='<span class="nt">';for(var d=1;d<10;d++)inner+=(SQ.n[i]&(1<<d))?'<i class="on" style="background-color:'+SCOL[d-1].c+'"></i>':'<i></i>';inner+='</span>'}
-h+='<button type="button" class="'+cl+'" data-i="'+i+'"'+' aria-label="Row '+(r+1)+', column '+(c+1)+(v?', '+SCOL[v-1].n:', empty')+(SQ.give[i]?', given':'')+'">'+(v?'<span class="tl'+(v===7?' dk':'')+'" style="background-color:'+SCOL[v-1].c+'"></span>':'')+inner+'</button>'}h+='</div>'}
+h+='<button type="button" class="'+cl+'" data-i="'+i+'"'+' aria-label="Row '+(r+1)+', column '+(c+1)+(v?', '+SCOL[v-1].n:', empty')+(SQ.give[i]?', given':'')+'">'+(v?'<span class="tl'+(v===7?' dk':'')+(i===pp?' pop':'')+'" style="background-color:'+SCOL[v-1].c+'"></span>':'')+inner+'</button>'}h+='</div>'}
 $("sgrid").innerHTML=h;
 var dn=sudDoneCols(),p="";for(var d2=1;d2<=9;d2++){var pc="sw ssw"+(dn[d2]?" out":"")+(sv===d2?" cur":"")+((sel>-1&&!SQ.g[sel]&&(SQ.n[sel]&(1<<d2)))?" mk":"");p+='<button type="button" class="'+pc+'" data-c="'+d2+'" style="background-color:'+SCOL[d2-1].c+'"'+(dn[d2]?' disabled':'')+' aria-label="'+SCOL[d2-1].n+(dn[d2]?', all placed':'')+'"></button>'}
 $("spal").innerHTML=p;
@@ -257,7 +258,7 @@ if(i<0){sudMsg("Tap a square first, then pick a colour.");return}
 if(SQ.give[i]){sudMsg("That square is part of the puzzle.");return}
 if(sudNote){if(SQ.g[i]){sudMsg("Erase the colour first to add notes.");return}sudSnap();SQ.n[i]^=(1<<d);sTap();sudMsg("");sudRender();return}
 sudSnap();
-if(SQ.g[i]===d){SQ.g[i]=0}else{SQ.g[i]=d;SQ.n[i]=0;PEERS[i].forEach(function(j){SQ.n[j]&=~(1<<d)})}
+if(SQ.g[i]===d){SQ.g[i]=0}else{sudPop=i;SQ.g[i]=d;SQ.n[i]=0;PEERS[i].forEach(function(j){SQ.n[j]&=~(1<<d)})}
 sTap();sudMsg("");sudRender();sudCheck()}
 function sudErase(){if(!SQ||SQ.solved)return;var i=SQ.sel;if(i<0||SQ.give[i]){sudMsg(i<0?"Tap a square to erase it.":"That square is part of the puzzle.");return}if(!SQ.g[i]&&!SQ.n[i])return;sudSnap();SQ.g[i]=0;SQ.n[i]=0;sRemove();sudMsg("");sudRender()}
 function sudUndo(){if(!SQ||SQ.solved||!SQ.hist.length)return;var h=SQ.hist.pop();SQ.g=h.g;SQ.n=h.n;sRemove();sudMsg("");sudRender()}

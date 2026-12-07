@@ -159,8 +159,9 @@ body.dark .cell.filled.y{box-shadow:3px 3px 0 #000,1.5px 1.5px 0 4.5px var(--rin
 @media (prefers-reduced-motion:reduce){.wt,.wt1,.wsub2,#welcome .btn{animation:none}}
 .sel{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:"Space Mono",ui-monospace,monospace;font-weight:700;font-size:.72rem}
 .sel select{font:inherit;padding:8px 12px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+@keyframes tilepop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes settle{0%{transform:translateY(-4px) scale(1.05)}100%{transform:none}}
-.cell.pop{animation:settle .16s ease-out}
+.cell.pop{animation:tilepop .3s cubic-bezier(.3,1.5,.5,1)}
 @media (prefers-reduced-motion:reduce){.cell.pop{animation:none}}
 #welcome,#overlay,#cpanel,#hpanel{top:-150px;bottom:-150px;padding-top:170px;padding-bottom:170px}
 body.welcoming{overflow:hidden}
@@ -320,12 +321,11 @@ body.dark .ssw.mk{box-shadow:2px 2px 0 #000,0 0 0 3px #8466f5}
 @media (max-width:380px){.sbox{gap:3px;padding:4px}.sc{border-width:1.5px}.spal{gap:4px;padding:8px 6px}}
 
 body.hexg .key.fn{background:var(--card);border-style:dashed}
-/* Instrument Serif for headings */
-h1,h2,.wt1{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
-h1{font-size:2.4rem}
-.wt1{font-size:clamp(2.6rem,10.5vw,4rem)}
 /* bigger welcome tiles on phones, still inside the card */
 @media (max-width:480px){
 .wbox{padding-left:14px;padding-right:14px}
 .wrow{gap:4px;--ws:min(54px,calc((100vw - 108px)/9))}
 }
+/* pop when a colour is placed in colour sudoku */
+.tl.pop{animation:tilepop .3s cubic-bezier(.3,1.5,.5,1)}
+@media (prefers-reduced-motion:reduce){.tl.pop,.cell.pop{animation:none}}
