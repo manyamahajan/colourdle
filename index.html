@@ -6,7 +6,7 @@
 <title>Colourdle</title>
 <meta name="theme-color" content="#faf8f2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="welcoming">
 <main>
@@ -36,10 +36,26 @@
 <div class="sbtns"><button class="btn" id="s-note" type="button">Notes: off</button><button class="btn" id="s-erase" type="button">Erase</button><button class="btn" id="s-undo" type="button">Undo</button></div>
 <button class="btn" id="s-new" type="button">Restart level</button>
 </div>
-<div class="opts"><button class="snd" id="swg">Switch to hex guessing</button><button class="snd" id="snd">Sound &amp; vibration: on</button><label class="sel"><span>Tile sound</span><select id="sfx"><option value="soft">Soft tap</option><option value="marble">Marble tiles</option><option value="wood">Wood tiles</option><option value="boing">Boing</option><option value="pop">Bubble pop</option><option value="squeak">Squeaky toy</option><option value="fah">Original fah</option><option value="meow">Meow</option></select></label></div>
+<div id="mix">
+<div class="sinfo"><span><b id="mname">Colour mixer</b><small id="mscore"></small></span><span class="mpts" id="mpts"></span></div>
+<div class="mcmp"><div class="mcol"><i class="mdot" id="mtgt"></i>Target</div><div class="mcol"><i class="mdot empty" id="mmix"></i>Your mix</div></div>
+<div class="mpal" id="mpal" aria-label="Paints"></div>
+<div id="mmsg" class="smsg" role="status" aria-live="polite"></div>
+<div class="sbtns"><button class="btn" id="m-undo" type="button">Undo drop</button><button class="btn" id="m-clear" type="button">Clear dish</button><button class="btn main" id="m-go" type="button">Match!</button></div>
+</div>
+<div id="fld">
+<div class="slv" id="flv" aria-label="Levels"></div>
+<div class="sinfo"><span><b id="fname">Colour flood</b><small id="fpar"></small></span><span class="fmoves" id="fmoves"></span></div>
+<div id="fgrid" aria-label="Flood grid"></div>
+<div class="spal" id="fpal" aria-label="Pick a colour to flood with"></div>
+<div id="fmsg" class="smsg" role="status" aria-live="polite"></div>
+<div class="sbtns"><button class="btn" id="f-hint" type="button">Hint</button><button class="btn" id="f-undo" type="button">Undo</button><button class="btn" id="f-new" type="button">Restart</button></div>
+</div>
+<div class="opts"><button class="snd" id="swg">Switch to hex guessing</button><button class="snd" id="twop">Two players: off</button><button class="snd" id="snd">Sound &amp; vibration: on</button><label class="sel"><span>Tile sound</span><select id="sfx"><option value="soft">Soft tap</option><option value="marble">Marble tiles</option><option value="wood">Wood tiles</option><option value="boing">Boing</option><option value="pop">Bubble pop</option><option value="squeak">Squeaky toy</option><option value="fah">Original fah</option><option value="meow">Meow</option></select></label></div>
 <button class="btn" id="home">&larr; Home</button>
 </main>
 <canvas id="pix"></canvas>
+<div id="turn"><div id="tcard"><i class="tbadge"></i><h2 id="tt"></h2><p id="ts"></p><button class="btn main" id="tgo" type="button">Ready</button></div></div>
 <div id="fx"></div><div id="overlay"><div id="ocard"></div></div>
 <div id="cpanel"><div id="ccard"><h2>Customise</h2><p>Pick your extras, then start a new game. The colour row is in rainbow order unless Grayscale is on.</p>
 <div class="tg"><span><b>Colours</b><small>How many colours to pick from (5 to 15).</small></span><div class="seg"><button type="button" id="o-cm" aria-label="Fewer colours">−</button><span id="o-cn">15</span><button type="button" id="o-cp" aria-label="More colours">+</button></div></div>
@@ -48,13 +64,15 @@
 <label class="tg"><span><b>Memory mode</b><small>Each guess slowly fades out over 4 seconds.</small></span><input type="checkbox" id="o-mem"><i></i></label>
 <label class="tg"><span><b>Grayscale</b><small>No colour, and the colour row is shuffled instead of in rainbow order.</small></span><input type="checkbox" id="o-gray"><i></i></label>
 <button class="btn main" id="c-go">Start new game</button><button class="snd" id="c-cancel">Cancel</button></div></div>
-<div id="welcome"><div id="wfall"></div><div class="wbox"><div class="wt1">Welcome to</div><div class="wrow" id="wrow"></div><p class="wsub2">Pick a game to play.</p><div class="wch"><button class="btn main" id="wgo">Code guessing</button><button class="btn" id="wgo2">Hex guessing</button><button class="btn" id="wgo3">Colour sudoku</button></div></div></div>
+<div id="welcome"><div id="wfall"></div><div class="wbox"><div class="wt1">Welcome to</div><div class="wrow" id="wrow"></div><p class="wsub2">Pick a game to play.</p><div class="wch"><button class="btn main" id="wgo">Code guessing</button><button class="btn" id="wgo2">Hex guessing</button><button class="btn" id="wgo3">Colour sudoku</button><button class="btn" id="wgo4">Colour mixer</button><button class="btn" id="wgo5">Colour flood</button></div></div></div>
 <div id="hpanel"><div id="hcard"><h2>How to play</h2><p>Crack the secret code of 5 colours before you run out of tries.</p>
 <div class="step"><div class="ex"><i style="background:#f2383a"></i><i style="background:#3b9bff"></i><i style="background:#3cc43c"></i><i style="background:#ff4d8d"></i><i style="background:#ff8a1f"></i></div><p><b>1. Build a guess.</b> Drag colours from the bottom row into the live row, or just tap them. Normal and Hard codes never repeat a colour.</p></div>
 <div class="step"><div class="ex"><div class="exc"><i class="g" style="background:#f2383a"></i>Right spot</div><div class="exc"><i class="y" style="background:#3b9bff"></i>In the code</div><div class="exc"><i style="background:#ff4d8d"></i>Not in code</div></div><p><b>2. Check it.</b> A green frame means the right colour in the right spot. A yellow frame means the colour is in the code but in a different spot. No frame means it is not in the code.</p></div>
 <div class="step"><div class="ex"><div class="exc"><i class="g" style="background:#3cc43c"></i>Green</div><div class="exc"><i class="y" style="background:#ffd21f"></i>Yellow</div><div class="exc"><i class="x" style="background:#ff4d8d"></i>Crossed off</div></div><p><b>3. Use the clues.</b> The colour row at the bottom shows the same clues. A crossed-off colour is not in the code, so you cannot pick it again.</p></div>
 <div class="step"><div class="ex"><i class="s" style="background:#ff8a1f"></i><span class="ar">→</span><i class="e"></i></div><p><b>Shortcut.</b> Tap a colour in an earlier guess, then tap a slot to copy it there. Drag tiles to swap them, or tap one to remove it.</p></div>
+<div class="step"><p><b>Two players.</b> Tap "Two players" at the bottom. One person builds the secret code while the other looks away, then you pass the phone and swap roles each round. Points are for this game only and are cleared when you stop.</p></div>
 <button class="btn main" id="h-close">Got it</button></div></div>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
+<script src="modes.js?v=5"></script>
 </body>
 </html>
